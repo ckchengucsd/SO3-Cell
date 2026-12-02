@@ -1,5 +1,4 @@
-* Selected Orville r20, SH dummy_ideal=1 misalign=0.
-.SUBCKT PREFIXADD_X1 G1 P1 G0 P0 VDD VSS G_OUT P_OUT
+.SUBCKT PREFIXADDPOS_X1 G1 P1 G0 P0 VDD VSS G_OUT P_OUT
 MM0 n1 G1 VSS VSS nmos_rvt w=46.0n l=16n nfin=2
 MM1 VSS P1 n2 VSS nmos_rvt w=46.0n l=16n nfin=2
 MM2 VSS P0 n3 VSS nmos_rvt w=46.0n l=16n nfin=2
@@ -14,9 +13,8 @@ MM10 G_OUT n1 VSS VSS nmos_rvt w=46.0n l=16n nfin=2
 MM11 P_OUT n4 VSS VSS nmos_rvt w=46.0n l=16n nfin=2
 MM12 G_OUT n1 VDD VDD pmos_rvt w=46.0n l=16n nfin=2
 MM13 P_OUT n4 VDD VDD pmos_rvt w=46.0n l=16n nfin=2
-.ENDS PREFIXADD_X1
+.ENDS PREFIXADDPOS_X1
 
-* Optimized topology reconstructed independently from FA_X1_COS placement rows.
 .SUBCKT FA_X1_NEW A B CI CO S VDD VSS
 M0 net25 A VSS VSS nmos_rvt w=46n l=16n nfin=2
 M1 VSS B net25 VSS nmos_rvt w=46n l=16n nfin=2
@@ -47,3 +45,29 @@ M25 SN CON net067 VSS nmos_rvt w=46n l=16n nfin=2
 M26 net067 CI VSS VSS nmos_rvt w=46n l=16n nfin=2
 M27 VSS CON CO VSS nmos_rvt w=46n l=16n nfin=2
 .ENDS FA_X1_NEW
+
+.SUBCKT PREFIXADDAONAND_X1 A B C D VDD VSS Y Y1
+MM0 Y A VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM1 n1 B VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM2 n2 B VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM3 Y C n1 VSS nmos_rvt w=46.0n l=16n nfin=2
+MM4 Y1 D n2 VSS nmos_rvt w=46.0n l=16n nfin=2
+MM5 n3 B VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM6 n3 C VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM7 Y1 D VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM8 Y A n3 VDD pmos_rvt w=46.0n l=16n nfin=2
+MM9 Y1 B n3 VDD pmos_rvt w=46.0n l=16n nfin=2
+.ENDS PREFIXADDAONAND_X1
+
+.SUBCKT PREFIXADDOANOR_X1 A B C D VDD VSS Y Y1
+MM0 Y A VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM1 n1 B VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM2 n2 B VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM3 Y C n1 VDD pmos_rvt w=46.0n l=16n nfin=2
+MM4 Y1 D n2 VDD pmos_rvt w=46.0n l=16n nfin=2
+MM5 n3 B VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM6 n3 C VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM7 Y1 D VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM8 Y A n3 VSS nmos_rvt w=46.0n l=16n nfin=2
+MM9 Y1 B n3 VSS nmos_rvt w=46.0n l=16n nfin=2
+.ENDS PREFIXADDOANOR_X1

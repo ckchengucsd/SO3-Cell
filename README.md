@@ -28,8 +28,8 @@ The repository structure is as follows:
 ## SO3 L3 Addon — Full Adder Fix and Prefix Adder Cells
 
 The original L3 Full Adder circuit has a known issue. **SO3_L3_addon** supplies
-its corrected implementation, `FA_X1_NEW`, and the prefix-combine cell
-`PREFIXADD_X1` for arithmetic and prefix-logic optimization. The original L3
+its corrected implementation, `FA_X1_NEW`, and three prefix adder cells for
+arithmetic and prefix-logic optimization. The original L3
 library is preserved; the addon is a separate library with Liberty name
 `SO3_L3_addon`.
 
@@ -37,9 +37,12 @@ Actual Liberty cells and functions:
 
 - `FA_X1_NEW`: inputs `A B CI`, outputs `CO S`; `CO = A*B + A*CI + B*CI`,
   `S = A xor B xor CI`; power pins `VDD VSS`.
-- `PREFIXADD_X1`: inputs `G0 G1 P0 P1`, outputs `G_OUT P_OUT`;
+- `PREFIXADDPOS_X1`: inputs `G0 G1 P0 P1`, outputs `G_OUT P_OUT`;
   `G_OUT = G1 + P1*G0`, `P_OUT = P1*P0`; power pins `VDD VSS`.
-  This delivery contains one prefix cell.
+- `PREFIXADDAONAND_X1`: inputs `A B C D`, outputs `Y Y1`;
+  `Y = !(A + B*C)`, `Y1 = !(B*D)`; power pins `VDD VSS`.
+- `PREFIXADDOANOR_X1`: inputs `A B C D`, outputs `Y Y1`;
+  `Y = !(A*(B + C))`, `Y1 = !(B + D)`; power pins `VDD VSS`.
 
 The corrected FA is available as a replacement implementation after validation
 in the consuming flow, but is **not a drop-in cell-name/pin replacement**:
