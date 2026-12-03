@@ -71,3 +71,19 @@ MM7 Y1 D VSS VSS nmos_rvt w=46.0n l=16n nfin=2
 MM8 Y A n3 VSS nmos_rvt w=46.0n l=16n nfin=2
 MM9 Y1 B n3 VSS nmos_rvt w=46.0n l=16n nfin=2
 .ENDS PREFIXADDOANOR_X1
+
+.SUBCKT HA_X1_NEW A B VDD VSS S CO
+M001 n1 A VSS VSS nmos_rvt w=46n l=16n nfin=2
+M002 n3 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M003 n4 n1 VSS VSS nmos_rvt w=46n l=16n nfin=2
+M004 CO n3 VSS VSS nmos_rvt w=46n l=16n nfin=2
+M005 S A n3 VSS nmos_rvt w=46n l=16n nfin=2
+M006 CO n1 VSS VSS nmos_rvt w=46n l=16n nfin=2
+M007 S n3 n4 VSS nmos_rvt w=46n l=16n nfin=2
+M008 n1 A VDD VDD pmos_rvt w=46n l=16n nfin=2
+M009 n3 B VDD VDD pmos_rvt w=46n l=16n nfin=2
+M010 n2 n1 VDD VDD pmos_rvt w=46n l=16n nfin=2
+M011 S n3 n1 VDD pmos_rvt w=46n l=16n nfin=2
+M012 CO n3 n2 VDD pmos_rvt w=46n l=16n nfin=2
+M013 S n1 n3 VDD pmos_rvt w=46n l=16n nfin=2
+.ENDS HA_X1_NEW
