@@ -27,7 +27,7 @@ The repository structure is as follows:
 
 ## SO3 L3 Addon
 
-`SO3_L3_addon` includes the seven cells below. `FA_X1_NEW` substitutes for the
+`SO3_L3_addon` includes the nine cells below. `FA_X1_NEW` substitutes for the
 old full adder; the half-adder and prefix cells are added for multiply-accumulate
 (MAC) benchmark optimization. All cells use power pins `VDD VSS`.
 
@@ -40,6 +40,8 @@ old full adder; the half-adder and prefix cells are added for multiply-accumulat
 | `PREFIXADDOANOR_X1` | `A B C D` | `Y Y1` | `Y = !(A*(B + C))`; `Y1 = !(B + D)` | MAC optimization: OAI/NOR prefix logic |
 | `PREFIXADDPOS_X2` | `G0 G1 P0 P1` | `G_OUT P_OUT` | `G_OUT = G1 + P1*G0`; `P_OUT = P1*P0` | MAC optimization: X2 prefix combine |
 | `PREFIXADDAONAND_X2` | `A B C D` | `Y Y1` | `Y = !(A + B*C)`; `Y1 = !(B*D)` | MAC optimization: X2 AOI/NAND prefix logic |
+| `PREFIXADDPOS_X4` | `G0 G1 P0 P1` | `G_OUT P_OUT` | `G_OUT = G1 + P1*G0`; `P_OUT = P1*P0` | MAC optimization: X4 prefix combine |
+| `PREFIXADDAONAND_X4` | `A B C D` | `Y Y1` | `Y = !(A + B*C)`; `Y1 = !(B*D)` | MAC optimization: X4 AOI/NAND prefix logic (double-height PNNP) |
 
 The old full adder has complemented outputs (`CON`, `SN`); remap the logic and
 output polarity when substituting `FA_X1_NEW`.

@@ -117,3 +117,63 @@ MM7 Y1 D VDD VDD pmos_rvt w=92.0n l=16n nfin=4
 MM8 Y A n3 VDD pmos_rvt w=92.0n l=16n nfin=4
 MM9 Y1 B n3 VDD pmos_rvt w=92.0n l=16n nfin=4
 .ENDS PREFIXADDAONAND_X2
+
+.SUBCKT PREFIXADDPOS_X4 G1 P1 G0 P0 VDD VSS G_OUT P_OUT
+MM0 g_bar G1 VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM1 ao_net2 P1 g_bar VSS nmos_rvt w=46.0n l=16n nfin=2
+MM2 ao_net2 G0 VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM3 ao_net6 G1 g_bar VDD pmos_rvt w=46.0n l=16n nfin=2
+MM4 ao_net6 P1 VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM5 ao_net6 G0 VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM6 G_OUT g_bar VSS VSS nmos_rvt w=184.0n l=16n nfin=8
+MM7 G_OUT g_bar VDD VDD pmos_rvt w=184.0n l=16n nfin=8
+MM8 P_OUT and_net10 VDD VDD pmos_rvt w=184.0n l=16n nfin=8
+MM9 and_net10 P0 VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM10 and_net10 P1 VDD VDD pmos_rvt w=46.0n l=16n nfin=2
+MM11 P_OUT and_net10 VSS VSS nmos_rvt w=184.0n l=16n nfin=8
+MM12 and_net20 P0 VSS VSS nmos_rvt w=46.0n l=16n nfin=2
+MM13 and_net10 P1 and_net20 VSS nmos_rvt w=46.0n l=16n nfin=2
+.ENDS PREFIXADDPOS_X4
+
+.SUBCKT PREFIXADDAONAND_X4 A B C D VDD VSS Y Y1
+M0 n3 B VDD VDD pmos_rvt w=46n l=16n nfin=2
+M1 n3 B VDD VDD pmos_rvt w=46n l=16n nfin=2
+M2 n3 C VDD VDD pmos_rvt w=46n l=16n nfin=2
+M3 n3 C VDD VDD pmos_rvt w=46n l=16n nfin=2
+M4 Y1 D VDD VDD pmos_rvt w=46n l=16n nfin=2
+M5 Y1 D VDD VDD pmos_rvt w=46n l=16n nfin=2
+M6 Y A n3 VDD pmos_rvt w=46n l=16n nfin=2
+M7 Y A n3 VDD pmos_rvt w=46n l=16n nfin=2
+M8 Y1 B n3 VDD pmos_rvt w=46n l=16n nfin=2
+M9 Y1 B n3 VDD pmos_rvt w=46n l=16n nfin=2
+M10 Y A VSS VSS nmos_rvt w=46n l=16n nfin=2
+M11 Y A VSS VSS nmos_rvt w=46n l=16n nfin=2
+M12 n1 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M13 n1 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M14 n2 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M15 n2 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M16 Y C n1 VSS nmos_rvt w=46n l=16n nfin=2
+M17 Y C n1 VSS nmos_rvt w=46n l=16n nfin=2
+M18 Y1 D n2 VSS nmos_rvt w=46n l=16n nfin=2
+M19 Y1 D n2 VSS nmos_rvt w=46n l=16n nfin=2
+M20 n3 B VDD VDD pmos_rvt w=46n l=16n nfin=2
+M21 n3 B VDD VDD pmos_rvt w=46n l=16n nfin=2
+M22 n3 C VDD VDD pmos_rvt w=46n l=16n nfin=2
+M23 n3 C VDD VDD pmos_rvt w=46n l=16n nfin=2
+M24 Y1 D VDD VDD pmos_rvt w=46n l=16n nfin=2
+M25 Y1 D VDD VDD pmos_rvt w=46n l=16n nfin=2
+M26 Y A n3 VDD pmos_rvt w=46n l=16n nfin=2
+M27 Y A n3 VDD pmos_rvt w=46n l=16n nfin=2
+M28 Y1 B n3 VDD pmos_rvt w=46n l=16n nfin=2
+M29 Y1 B n3 VDD pmos_rvt w=46n l=16n nfin=2
+M30 Y A VSS VSS nmos_rvt w=46n l=16n nfin=2
+M31 Y A VSS VSS nmos_rvt w=46n l=16n nfin=2
+M32 n1 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M33 n1 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M34 n2 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M35 n2 B VSS VSS nmos_rvt w=46n l=16n nfin=2
+M36 Y C n1 VSS nmos_rvt w=46n l=16n nfin=2
+M37 Y C n1 VSS nmos_rvt w=46n l=16n nfin=2
+M38 Y1 D n2 VSS nmos_rvt w=46n l=16n nfin=2
+M39 Y1 D n2 VSS nmos_rvt w=46n l=16n nfin=2
+.ENDS PREFIXADDAONAND_X4
